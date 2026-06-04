@@ -1,0 +1,379 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #ebf2ff;
+  background: radial-gradient(circle at top, #151c30 0%, #0a0d16 55%, #05070d 100%);
+  overflow-x: hidden;
+}
+
+.aurora {
+  position: fixed;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.aurora-a {
+  top: -220px;
+  right: -140px;
+  background: #2f8fff;
+}
+
+.aurora-b {
+  bottom: -250px;
+  left: -180px;
+  background: #9f4bff;
+}
+
+.app {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 26px 24px 36px;
+}
+
+.hero {
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 8px;
+}
+
+.hero-stat {
+  min-width: 155px;
+  border: 1px solid #2f4368;
+  background: rgba(13, 21, 36, 0.9);
+  border-radius: 10px;
+  padding: 7px 9px;
+}
+
+.hero-stat-label {
+  display: block;
+  font-size: 11px;
+  color: #9eb1d4;
+}
+
+.hero-stat-value {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.settings-btn {
+  width: 42px;
+  height: 42px;
+  margin-top: 0;
+  border-radius: 999px;
+  border: 1px solid #3c5c95;
+  background: linear-gradient(160deg, #1b2f57, #13233f);
+  color: #cbe0ff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.settings-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(420px, 92vw);
+  z-index: 30;
+  background: linear-gradient(160deg, rgba(24, 33, 54, 0.96), rgba(15, 21, 35, 0.98));
+  border: 1px solid #2a3450;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.settings-panel.hidden {
+  display: none;
+}
+
+.settings-panel h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  letter-spacing: 0.2px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: linear-gradient(160deg, rgba(24, 33, 54, 0.75), rgba(15, 21, 35, 0.85));
+  border: 1px solid #2a3450;
+  border-radius: 14px;
+  padding: 14px;
+  backdrop-filter: blur(3px);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-1px);
+  border-color: #3b5687;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+}
+
+.glow {
+  box-shadow: 0 0 0 1px rgba(114, 153, 255, 0.08), 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: #d8e6ff;
+}
+
+label {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #b7c8e9;
+}
+
+.label-with-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.help {
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  margin-top: 0;
+  border-radius: 50%;
+  border: 1px solid #3862b3;
+  background: #1b2f57;
+  color: #c5dcff;
+  cursor: help;
+  padding: 0;
+  font-weight: 700;
+  position: relative;
+}
+
+.help::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 8px);
+  width: 280px;
+  background: #07101d;
+  border: 1px solid #274989;
+  border-radius: 8px;
+  color: #d6e7ff;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.35;
+  padding: 8px 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 20;
+}
+
+.help:hover::after,
+.help:focus-visible::after {
+  opacity: 1;
+}
+
+input,
+select,
+textarea,
+button {
+  width: 100%;
+  margin-top: 5px;
+  border-radius: 10px;
+  border: 1px solid #2f4368;
+  background: #0d1524;
+  color: #eaf2ff;
+  padding: 9px 10px;
+}
+
+input:focus,
+select:focus,
+button:focus {
+  outline: 2px solid #3b7bff;
+  outline-offset: 1px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btns.compact {
+  margin-top: 8px;
+}
+
+.btns button {
+  flex: 1;
+  font-weight: 600;
+}
+
+button.primary {
+  border-color: #3f91ff;
+  background: linear-gradient(160deg, #2f8dff, #3066ff);
+  color: white;
+}
+
+button.warn {
+  border-color: #c15252;
+  background: linear-gradient(160deg, #8a3030, #b33c3c);
+}
+
+.status-line {
+  margin-top: 8px;
+  color: #84b9ff;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.mono {
+  font-family: Consolas, "Courier New", monospace;
+  word-break: break-all;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric {
+  padding: 9px;
+  border-radius: 10px;
+  background: rgba(14, 22, 38, 0.9);
+  border: 1px solid #31496d;
+}
+
+.metric .label {
+  font-size: 12px;
+  color: #9eb1d4;
+}
+
+.metric .value {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.value-panel {
+  margin-top: 6px;
+  background: #0d1524;
+  border: 1px solid #304464;
+  border-radius: 10px;
+  padding: 8px;
+  font-size: 12px;
+}
+
+pre {
+  margin: 8px 0 0;
+  max-height: 330px;
+  overflow: auto;
+  background: #090f1b;
+  border: 1px solid #2f4366;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.run-telemetry {
+  order: 1;
+}
+
+.run-gpu {
+  order: 2;
+}
+
+.run-mission {
+  order: 3;
+}
+
+.run-performance {
+  order: 4;
+}
+
+.run-output {
+  order: 5;
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero-stats {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-stat {
+    min-width: 0;
+  }
+
+  .grid,
+  .row,
+  .row-2,
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+}

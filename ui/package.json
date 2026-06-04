@@ -1,0 +1,13 @@
+{
+  "name": "bitcrack-dashboard-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local dashboard for running BitCrack on Windows",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

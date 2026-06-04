@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BitCrack Command Center</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <h1>BitCrack Command Center</h1>
+        </div>
+        <div class="hero-controls">
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-label">% Total Range</span>
+              <span id="statusAggregatePercent" class="hero-stat-value">-</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">Total Keys (All Files)</span>
+              <span id="statusAggregateTotal" class="hero-stat-value mono">-</span>
+            </div>
+          </div>
+          <button id="settingsToggle" class="settings-btn" title="Open profiles/settings">⚙</button>
+          <div id="settingsPanel" class="settings-panel hidden">
+            <h2>Profiles</h2>
+            <label for="profileName" class="label-with-help">
+              <span>Profile Name</span>
+              <button class="help" data-tip="Save your current settings under a reusable profile name.">?</button>
+            </label>
+            <input id="profileName" placeholder="35pct-low-load" />
+            <div class="btns">
+              <button id="btnSaveProfile">Save Current Profile</button>
+              <button id="btnLoadProfile">Load Selected Profile</button>
+            </div>
+            <label for="profileList">Saved Profiles</label>
+            <select id="profileList" size="7"></select>
+          </div>
+        </div>
+      </header>
+
+      <div class="grid">
+        <section class="card glow run-mission">
+          <h2>Mission Config</h2>
+
+          <label for="targetAddress" class="label-with-help">
+            <span>Target Address (auto-writes to targets.txt)</span>
+            <button class="help" data-tip="Bitcoin address you want to find. Starting a run writes this into targets.txt for you.">?</button>
+          </label>
+          <input id="targetAddress" placeholder="1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU" />
+
+          <label for="targetFile" class="label-with-help">
+            <span>Target File</span>
+            <button class="help" data-tip="Path to file containing target addresses (usually .\\targets.txt).">?</button>
+          </label>
+          <input id="targetFile" />
+
+          <label for="keyspaceStart" class="label-with-help">
+            <span>Keyspace Start</span>
+            <button class="help" data-tip="Lower private-key boundary (64-char hex).">?</button>
+          </label>
+          <input id="keyspaceStart" class="mono" />
+
+          <label for="keyspaceEnd" class="label-with-help">
+            <span>Keyspace End</span>
+            <button class="help" data-tip="Upper private-key boundary (64-char hex).">?</button>
+          </label>
+          <input id="keyspaceEnd" class="mono" />
+
+          <div class="row-2">
+            <div>
+              <label for="usePercentStart" class="label-with-help">
+                <span>Use Percent Start</span>
+                <button class="help" data-tip="Start from an offset inside your selected range (for example 35% or 53.3%).">?</button>
+              </label>
+              <select id="usePercentStart">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+            <div>
+              <label for="percentStart" class="label-with-help">
+                <span>Percent Start</span>
+                <button class="help" data-tip="Percent offset into [start,end]. Example: 35 means begin at 35% of this range.">?</button>
+              </label>
+              <input id="percentStart" type="number" min="0" max="100" step="0.00000001" />
+            </div>
+          </div>
+
+          <label for="computedStart" class="label-with-help">
+            <span>Computed Start At %</span>
+            <button class="help" data-tip="Calculated start key from your chosen percent. This is what the run will use.">?</button>
+          </label>
+          <input id="computedStart" class="mono" readonly />
+        </section>
+
+        <section class="card glow run-performance">
+          <h2>Performance Tuning</h2>
+          <div class="row">
+            <div>
+              <label for="workloadPreset" class="label-with-help">
+                <span>Workload Preset</span>
+                <button class="help" data-tip="Eco = cooler/lower speed, Balanced = mixed use, High = max throughput.">?</button>
+              </label>
+              <select id="workloadPreset">
+                <option value="eco">Eco</option>
+                <option value="balanced">Balanced</option>
+                <option value="high">High</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div>
+              <label for="blocks" class="label-with-help">
+                <span>Blocks</span>
+                <button class="help" data-tip="Number of CUDA thread blocks. Higher usually means more GPU occupancy and power use.">?</button>
+              </label>
+              <input id="blocks" type="number" min="1" />
+            </div>
+            <div>
+              <label for="threads" class="label-with-help">
+                <span>Threads</span>
+                <button class="help" data-tip="Threads per block (multiple of 32). Controls warp count and kernel shape.">?</button>
+              </label>
+              <input id="threads" type="number" min="32" step="32" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="points" class="label-with-help">
+                <span>Points</span>
+                <button class="help" data-tip="Keys checked per thread batch. Higher can improve throughput but increase latency and load.">?</button>
+              </label>
+              <input id="points" type="number" min="1" />
+            </div>
+            <div>
+              <label for="compression" class="label-with-help">
+                <span>Compression</span>
+                <button class="help" data-tip="Address type mode: compressed, uncompressed, or both. 'both' checks more variants with extra work.">?</button>
+              </label>
+              <select id="compression">
+                <option value="compressed">compressed</option>
+                <option value="uncompressed">uncompressed</option>
+                <option value="both">both</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="checkpointFile" class="label-with-help">
+                <span>Checkpoint File</span>
+                <button class="help" data-tip="Progress save file. Lets you resume from last checkpoint after stop/restart.">?</button>
+              </label>
+              <input id="checkpointFile" />
+            </div>
+            <div>
+              <label for="outFile" class="label-with-help">
+                <span>Result File</span>
+                <button class="help" data-tip="Where found keys are written if a target is matched.">?</button>
+              </label>
+              <input id="outFile" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="stopExisting" class="label-with-help">
+                <span>Stop Existing Process</span>
+                <button class="help" data-tip="Safer default. Stops older cuBitCrack runs before launching a new one.">?</button>
+              </label>
+              <select id="stopExisting">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+            <div>
+              <label for="showDashboard" class="label-with-help">
+                <span>Open Console Dashboard</span>
+                <button class="help" data-tip="Launches the PowerShell watch dashboard window alongside this web dashboard.">?</button>
+              </label>
+              <select id="showDashboard">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btns">
+            <button id="btnStart" class="primary">Start / Restart Run</button>
+            <button id="btnStop" class="warn">Stop Run</button>
+          </div>
+          <div class="btns compact">
+            <button id="btnApplyPreset">Apply Preset To Running Run</button>
+          </div>
+          <div id="actionStatus" class="status-line"></div>
+        </section>
+
+        <section class="card glow run-telemetry">
+          <h2>Live Telemetry</h2>
+          <div class="metrics">
+            <div class="metric">
+              <div class="label">Running</div>
+              <div id="statusRunning" class="value">Unknown</div>
+            </div>
+            <div class="metric">
+              <div class="label">Target Found</div>
+              <div id="statusTargetFound" class="value">No</div>
+            </div>
+            <div class="metric">
+              <div class="label">Overall Progress</div>
+              <div id="statusOverall" class="value">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">In-range Progress</div>
+              <div id="statusProgress" class="value">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">Session Keys Checked</div>
+              <div id="statusTotal" class="value mono">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">Process Counter</div>
+              <div id="statusSession" class="value mono">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">Range Keys Checked</div>
+              <div id="statusAdvanced" class="value mono">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">Current Tail</div>
+              <div id="statusTail" class="value mono">-</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card glow run-gpu">
+          <h2>GPU Snapshot</h2>
+          <div class="metrics">
+            <div class="metric">
+              <div class="label">GPU</div>
+              <div id="statusGpuName" class="value">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">Speed</div>
+              <div id="statusSpeed" class="value">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">Load</div>
+              <div id="statusGpuLoad" class="value">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">Power</div>
+              <div id="statusGpuPower" class="value">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">Temp</div>
+              <div id="statusGpuTemp" class="value">-</div>
+            </div>
+            <div class="metric">
+              <div class="label">Memory Used</div>
+              <div id="statusGpuMem" class="value">-</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card glow full-width run-output">
+          <h2>Latest Solver Output</h2>
+          <pre id="statusOutput">Waiting for status...</pre>
+        </section>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
